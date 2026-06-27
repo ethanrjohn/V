@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vowel Counter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Vowel Counter</h2>
+        <form method="POST">
+            <label for="user_string">Enter your text:</label>
+            <textarea id="user_string" name="user_string" rows="4" placeholder="Type something here..." required>{{ user_input }}</textarea>
+            <button type="submit">Count Vowels</button>
+        </form>
+
+        {% if count is not none %}
+            <div class="result">
+                <h3>Result:</h3>
+                <p>The text contains <span class="highlight">{{ count }}</span> vowel(s).</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
